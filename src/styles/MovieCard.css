@@ -1,0 +1,173 @@
+.movie-card {
+  width: 100%;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent),
+    var(--card-surface);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  transition:
+    transform var(--transition) var(--transition-ease),
+    box-shadow var(--transition) var(--transition-ease),
+    opacity 220ms var(--transition-ease),
+    filter var(--transition) var(--transition-ease);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card:focus-within,
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.7),
+    0 10px 30px rgba(229, 9, 20, 0.08);
+  z-index: 6;
+}
+
+.movie-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform var(--transition) var(--transition-ease),
+    filter var(--transition) var(--transition-ease);
+}
+
+.movie-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.72) 80%
+  );
+  pointer-events: none;
+}
+
+.movie-card:focus-within::after,
+.movie-card:hover::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.82) 82%
+  );
+}
+
+.movie-card::before {
+  content: "View Details";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  color: #fff;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.35));
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  opacity: 0;
+  transition:
+    opacity var(--transition) var(--transition-ease),
+    transform var(--transition) var(--transition-ease);
+  pointer-events: none;
+}
+
+.movie-card:focus-within::before,
+.movie-card:hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.movie-card h3 {
+  color: var(--text);
+  padding: 12px 12px 8px;
+  font-size: 1rem;
+  margin-top: 8px;
+  line-height: 1.15;
+  min-height: 2.4em;
+  transition:
+    transform var(--transition) var(--transition-ease),
+    color var(--transition) var(--transition-ease);
+}
+
+.movie-card p {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.28));
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.movie-card p .star {
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.favorite-btn {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(6px);
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 1.05rem;
+  transition:
+    box-shadow var(--transition) var(--transition-ease),
+    transform var(--transition) var(--transition-ease),
+    background var(--transition) var(--transition-ease),
+    color 160ms ease;
+}
+
+.favorite-btn:hover,
+.favorite-btn:focus {
+  box-shadow: 0 14px 36px rgba(229, 9, 20, 0.18);
+  transform: translateY(-4px) scale(1.02);
+  background: linear-gradient(
+    90deg,
+    rgba(229, 9, 20, 0.08),
+    rgba(229, 9, 20, 0.02)
+  );
+  color: var(--primary);
+}
+
+.movie-card:hover img,
+.movie-card:focus-within img {
+  transform: scale(1.04) translateY(-4px);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+/* Ensure favorite button is easier to tap on mobile */
+.favorite-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 520px) {
+  .movie-card h3 {
+    font-size: 0.95rem;
+    min-height: 2.6em;
+  }
+}

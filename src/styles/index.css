@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
+
+:root {
+  --bg: #07070a;
+  --surface: rgba(255, 255, 255, 0.02);
+  --card-surface: rgba(255, 255, 255, 0.03);
+  --text: #e6e7eb;
+  --muted: #9aa0a6;
+  --accent: #f5c518;
+  --primary: #e50914;
+  --secondary: #f5c518;
+  --glass: rgba(255, 255, 255, 0.03);
+  --card-radius: 12px;
+  --radius-large: 16px;
+  --transition: 320ms;
+  --transition-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --max-width: 1200px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(
+      1200px 600px at 10% 10%,
+      rgba(229, 9, 20, 0.03),
+      transparent
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(245, 197, 24, 0.18);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button,
+.movie-card,
+.favorite-btn,
+.genre-filter button,
+.nav-links a {
+  transition:
+    transform var(--transition) var(--transition-ease),
+    box-shadow var(--transition) var(--transition-ease),
+    background var(--transition) var(--transition-ease),
+    color var(--transition) var(--transition-ease);
+}
+
+/* Scrollbar styling for lists */
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}

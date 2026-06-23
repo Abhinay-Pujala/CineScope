@@ -1,0 +1,216 @@
+.movie-details {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text);
+  position: relative;
+}
+
+.movie-overlay {
+  min-height: 100vh;
+  padding: clamp(20px, 4vw, 48px);
+  background: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.82));
+  backdrop-filter: blur(6px);
+}
+
+.movie-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.movie-poster img {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition:
+    transform var(--transition) var(--transition-ease),
+    box-shadow var(--transition) var(--transition-ease);
+}
+
+.movie-poster img:hover,
+.movie-poster img:focus {
+  transform: scale(1.03) translateY(-4px);
+}
+
+.movie-info {
+  max-width: 800px;
+}
+
+.movie-info h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+}
+
+.overview {
+  line-height: 1.6;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.genres {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+
+.genre-tag {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition:
+    transform var(--transition) var(--transition-ease),
+    background var(--transition) var(--transition-ease);
+}
+
+.genre-tag:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(
+    90deg,
+    rgba(245, 197, 24, 0.08),
+    rgba(245, 197, 24, 0.02)
+  );
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+  transition:
+    transform var(--transition) var(--transition-ease),
+    box-shadow var(--transition) var(--transition-ease);
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.trailer-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 10px 0;
+  background: linear-gradient(90deg, var(--primary), rgba(229, 9, 20, 0.9));
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(229, 9, 20, 0.12);
+}
+
+.trailer-btn:hover {
+  transform: translateY(-3px);
+}
+
+.similar-movies {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.similar-movies-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 1rem;
+}
+
+.similar-movies-list .movie-card {
+  width: 100%;
+}
+
+.cast-section {
+  margin-top: 2rem;
+}
+
+.cast-section h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cast-list {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  scroll-snap-type: x proximity;
+}
+
+.cast-card {
+  min-width: 140px;
+  flex-shrink: 0;
+  text-align: center;
+  transition: transform var(--transition) var(--transition-ease);
+  scroll-snap-align: start;
+}
+
+.cast-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.cast-card h4 {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.cast-card p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  color: var(--muted);
+}
+
+.cast-card:hover {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 880px) {
+  .movie-content {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .movie-poster img {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .movie-info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .similar-movies-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .similar-movies-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .similar-movies-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .similar-movies-list {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
