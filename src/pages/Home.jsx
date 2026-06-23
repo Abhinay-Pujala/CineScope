@@ -76,7 +76,7 @@ function Home() {
           data = await searchMovies(debouncedSearch);
         }
         if (debouncedSearch.trim() !== "") {
-          throw new Error("Testing");
+          setMovies(data);
         } else if (page === 1) {
           setMovies(data);
         } else {
