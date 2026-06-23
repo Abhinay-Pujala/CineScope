@@ -2,6 +2,10 @@
 
 CineScope is a modern movie discovery web application built with React and the TMDB API. Users can explore trending movies, search for their favorite films, view detailed movie information, watch trailers, discover similar movies, and save favorites for later.
 
+🔗 **Live Demo:** [View Application](https://cine-scope-tau-sage.vercel.app/)
+
+📂 **Repository:** [GitHub](https://github.com/Abhinay-Pujala/CineScope)
+
 ## 🚀 Features
 
 - 🔍 Search movies with debounced search
