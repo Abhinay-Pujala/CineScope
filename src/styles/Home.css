@@ -175,37 +175,49 @@
 }
 
 .error-container {
-  text-align: center;
-  margin: 3rem auto;
-  padding: 2rem;
   max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
 
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(229, 9, 20, 0.05);
 }
 
 .error-container h2 {
   margin-bottom: 1rem;
+  color: var(--text);
 }
 
 .error-container p {
-  color: #aaa;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
 }
 
 .retry-btn {
-  margin-top: 1rem;
   padding: 0.8rem 1.5rem;
-
   border: none;
-  border-radius: 8px;
+  border-radius: 999px;
 
-  cursor: pointer;
-  font-size: 1rem;
+  background: var(--primary);
+  color: white;
+
   font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
 }
 
 .retry-btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.25);
 }
 
 .skeleton-poster,
@@ -242,6 +254,14 @@
   to {
     background-position: -200% 0;
   }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
 }
 
 .back-to-top {

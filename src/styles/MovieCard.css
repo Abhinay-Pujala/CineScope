@@ -87,6 +87,7 @@
 
 .movie-card h3 {
   color: var(--text);
+  z-index: 3;
   padding: 12px 12px 8px;
   font-size: 1rem;
   margin-top: 8px;
@@ -97,10 +98,11 @@
     color var(--transition) var(--transition-ease);
 }
 
-.movie-card p {
+.rating-badge {
   position: absolute;
   left: 12px;
   top: 12px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -125,6 +127,7 @@
   position: absolute;
   bottom: 12px;
   right: 12px;
+  z-index: 5;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
   width: 44px;

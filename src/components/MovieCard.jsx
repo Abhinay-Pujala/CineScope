@@ -17,7 +17,7 @@ function MovieCard({ movie, toggleFavorite, isFavorite }) {
       />
 
       <h3>{movie.title}</h3>
-      <p>⭐ {movie.vote_average.toFixed(1)}</p>
+      <div className="rating-badge">⭐ {movie.vote_average.toFixed(1)}</div>
       <button className="favorite-btn" onClick={() => toggleFavorite(movie)}>
         {isFavorite ? "❤️" : "🤍"}
       </button>

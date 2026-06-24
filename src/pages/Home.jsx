@@ -198,7 +198,11 @@ function Home() {
           ))}
         </div>
       ) : movies.length === 0 ? (
-        <h2>No movies Found!!</h2>
+        <div className="empty-state">
+          <h1>🎬</h1>
+          <h2>No Movies Found</h2>
+          <p>Try another search term</p>
+        </div>
       ) : (
         <div className="movies-container">
           {sortedMovies.map((movie) => (
